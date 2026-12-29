@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const signupSchema = z
+export const signUpSchema = z
     .object({
         firstname: z.string().trim().min(1, 'Vui lòng nhập tên.'),
         lastname: z.string().trim().min(1, 'Vui lòng nhập họ.'),
@@ -30,4 +30,4 @@ export const signupSchema = z
         message: 'Mật khẩu xác nhận không khớp.',
     });
 
-export type SignupFormValues = z.infer<typeof signupSchema>;
+export type SignUpFormValues = z.infer<typeof signUpSchema>;

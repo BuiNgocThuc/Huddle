@@ -1,4 +1,4 @@
-export {default as Login} from './Login.tsx'
-export {default as Register} from './signup-form.tsx'
+export { default as LoginForm } from './login-form';
+export { default as SignupForm } from './signup-form';
 export {default as Logout} from './Logout'
 export {default as ProtectRoute} from './ProtectRoute'

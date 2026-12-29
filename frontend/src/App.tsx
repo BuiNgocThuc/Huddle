@@ -1,6 +1,6 @@
 import {Toaster} from "sonner";
 import {BrowserRouter, Routes, Route} from "react-router";
-import {ChatAppPage, LoginPage, RegisterPage} from "@/pages";
+import { AuthPage, ChatAppPage, LoginPage, RegisterPage } from '@/pages';
 import { ProtectRoute } from 'components';
 
 function App() {
@@ -12,15 +12,10 @@ function App() {
             <BrowserRouter>
                 <Routes>
                     {/*    public routes */}
-                    <Route
-                        path={"/register"}
-                        element={<RegisterPage/>}
-                    />
-
-                    <Route
-                        path={"/login"}
-                        element={<LoginPage/>}
-                    />
+                    <Route element={<AuthPage />}>
+                        <Route path="/register" element={<RegisterPage />} />
+                        <Route path="/login" element={<LoginPage />} />
+                    </Route>
 
                     {/*    private routes */}
                     <Route

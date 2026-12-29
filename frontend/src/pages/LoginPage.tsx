@@ -1,13 +1,5 @@
-import {Component} from 'react';
+import { LoginForm } from 'components';
 
-class LoginPage extends Component {
-    render() {
-        return (
-            <div>
-                
-            </div>
-        );
-    }
+export function LoginPage() {
+    return <LoginForm />;
 }
-
-export default LoginPage;
