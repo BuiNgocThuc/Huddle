@@ -1,13 +1,20 @@
-import {Component} from 'react';
+import {useAuthStore} from "@/stores";
+import {useNavigate} from "react-router";
+import {Button} from "@/components";
 
-class Logout extends Component {
-    render() {
-        return (
-            <div>
-                
-            </div>
-        );
-    }
-}
+const Logout = () => {
+    const { signOut } = useAuthStore();
+    const navigate = useNavigate();
+    const handleLogout = async () => {
+        try {
+            await signOut();
+            navigate("/signin");
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    return <Button onClick={handleLogout}>Logout</Button>;
+};
 
 export default Logout;

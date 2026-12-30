@@ -1,13 +1,16 @@
-import  {Component} from 'react';
+import {useAuthStore} from "@/stores";
+import {Logout} from "components";
 
-class ChatAppPage extends Component {
-    render() {
-        return (
-            <div>
+const ChatAppPage = () => {
+    const user = useAuthStore((s) => s.user);
 
-            </div>
-        );
-    }
-}
+    return (
+        <div>
+            {user?.username}
+            <Logout />
+        </div>
+    );
+};
+
 
 export default ChatAppPage;

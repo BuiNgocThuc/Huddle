@@ -5,6 +5,7 @@ import {connectDB} from "./libs/index.js";
 import {authRoute, userRoute} from "./routes/index.js";
 import cookieParser from "cookie-parser";
 import {protectRoute} from "./middlewares/index.js";
+import cors from "cors";
 
 const config = dotenv.config();
 dotenvExpand.expand(config);
@@ -15,6 +16,7 @@ const PORT = process.env.PORT || 5001;
 // middlewares
 app.use(express.json());
 app.use(cookieParser());
+app.use(cors({ origin: process.env.PORT, credentials: true }));
 
 // public routes
 app.use('/api/auth', authRoute);

@@ -8,17 +8,20 @@ import {
     FieldSeparator,
     OutlinedInput
 } from "../ui";
-import {useForm, type SubmitHandler} from "react-hook-form";
-import { Link } from 'react-router';
+import {useForm} from "react-hook-form";
+import {Link, useNavigate} from 'react-router';
 import {zodResolver} from "@hookform/resolvers/zod";
 import {type SignUpFormValues, signUpSchema} from "@/features";
+import {useAuthStore} from "@/stores";
 
 
 function SignupForm({
                         className,
-                        onRegister,
                         ...props
-                    }: React.ComponentProps<"div"> & { onRegister?: SubmitHandler<SignUpFormValues> }) {
+                    }: React.ComponentProps<"div">) {
+    const {signUp} = useAuthStore();
+    const navigate = useNavigate();
+
     // Set up React Hook Form for registering
     const {
         register,
@@ -28,12 +31,20 @@ function SignupForm({
         resolver: zodResolver(signUpSchema)
     })
 
+    const onRegister = async (data: SignUpFormValues) => {
+        const {firstname, lastname, username, email, password} = data;
+
+        await signUp(username, password, email, firstname, lastname);
+
+        navigate("/login")
+    }
+
     return (
         <div className={cn("flex flex-col gap-3", className)} {...props}>
             <form
                 className="px-6 py-4 md:px-8 md:py-5"
                 noValidate
-                onSubmit={handleSubmit((values, event) => onRegister?.(values, event))}
+                onSubmit={handleSubmit(onRegister)}
             >
                 <FieldGroup>
                     {/* header and logo */}

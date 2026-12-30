@@ -1,8 +1,8 @@
 import type { ComponentProps } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { cn } from 'cn';
-import { useForm, type SubmitHandler } from 'react-hook-form';
-import { Link } from 'react-router';
+import { useForm } from 'react-hook-form';
+import {Link, useNavigate} from 'react-router';
 
 import { signInSchema, type SignInFormValues } from '@/features/auth/schemas/signin.schema';
 
@@ -15,12 +15,15 @@ import {
   OutlinedInput,
   Button,
 } from '../ui';
+import {useAuthStore} from "@/stores";
 
 function LoginForm({
   className,
-  onSignIn,
   ...props
-}: ComponentProps<'div'> & { onSignIn?: SubmitHandler<SignInFormValues> }) {
+}: ComponentProps<'div'>) {
+  const { signIn } = useAuthStore();
+  const navigate = useNavigate();
+
   const {
     register,
     handleSubmit,
@@ -30,12 +33,18 @@ function LoginForm({
     defaultValues: { username: '', password: '' },
   });
 
+  const onLogin = async (data: SignInFormValues) => {
+    const { username, password } = data;
+    await signIn(username, password);
+    navigate("/");
+  };
+
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <form
         className="px-6 py-4 md:px-8 md:py-5"
         noValidate
-        onSubmit={handleSubmit((values, event) => onSignIn?.(values, event))}
+        onSubmit={handleSubmit(onLogin)}
       >
         <FieldGroup>
           <div className="flex flex-col items-center gap-2 text-center">
